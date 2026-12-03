@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project DM — Escriba de Heróis</title>
+  <!-- CSS e JS externos: sem frameworks e sem código inline -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Cenário principal da masmorra: fundo de pedra escura + duas tochas + câmara central -->
+  <div class="dungeon-scene">
+
+    <!-- Tocha Esquerda -->
+    <aside class="torch torch-left" aria-hidden="true">
+      <div class="torch-glow"></div>
+      <div class="torch-assembly">
+        <div class="torch-flame">
+          <span class="flame flame-outer"></span>
+          <span class="flame flame-inner"></span>
+          <span class="flame flame-core"></span>
+          <span class="spark spark-1"></span>
+          <span class="spark spark-2"></span>
+          <span class="spark spark-3"></span>
+        </div>
+        <div class="torch-cup"></div>
+        <div class="torch-ring"></div>
+        <div class="torch-bracket"></div>
+        <div class="torch-handle"></div>
+      </div>
+    </aside>
+
+    <!-- Painel Central do Chatbot -->
+    <main class="dungeon-chamber">
+      <header class="chamber-header">
+        <div class="title-block">
+          <h1>Project DM</h1>
+          <p class="subtitle">Escriba de Heróis &bull; Criação de Personagens D&amp;D 5e</p>
+        </div>
+
+        <div class="header-actions">
+          <span id="connection-status" class="status-badge status-checking">
+            Verificando servidor...
+          </span>
+          <button type="button" id="reset-btn" class="dungeon-btn" title="Iniciar uma nova ficha do zero">
+            Nova Ficha
+          </button>
+        </div>
+      </header>
+
+      <!-- Área de mensagens da conversa -->
+      <section
+        id="chat-messages"
+        class="chat-messages"
+        aria-live="polite"
+        aria-label="Histórico da conversa com o Escriba de Heróis"
+      >
+        <article class="message message-assistant">
+          <div class="message-author">Escriba de Heróis</div>
+          <div class="message-body">
+            <p>
+              Saudações, aventureiro! Entre na masmorra e diga-me que tipo de herói você deseja forjar hoje.
+            </p>
+            <p>
+              Posso guiar você passo a passo na criação da sua ficha de <strong>D&amp;D 5ª Edição</strong>
+              (regras de <strong>2014</strong> ou <strong>2024</strong>).
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Sugestões didáticas para começar rápido -->
+      <div class="quick-prompts" aria-label="Sugestões iniciais">
+        <button
+          type="button"
+          class="prompt-chip"
+          data-prompt="Quero criar um personagem nível 1 usando as regras de 2014."
+        >
+          Criar herói (2014)
+        </button>
+        <button
+          type="button"
+          class="prompt-chip"
+          data-prompt="Quero criar um personagem nível 1 usando as regras de 2024."
+        >
+          Criar herói (2024)
+        </button>
+        <button
+          type="button"
+          class="prompt-chip"
+          data-prompt="Sou iniciante! Sugira 3 conceitos curtos de personagem para eu escolher."
+        >
+          Sugerir 3 conceitos
+        </button>
+      </div>
+
+      <!-- Formulário de envio -->
+      <form id="chat-form" class="chat-form">
+        <label for="user-input" class="sr-only">Digite sua mensagem para o Escriba</label>
+        <textarea
+          id="user-input"
+          name="message"
+          rows="2"
+          placeholder="Saudações aventureiro, no que eu posso te ajudar?"
+          required
+        ></textarea>
+        <button type="submit" id="send-btn" class="send-btn">Enviar</button>
+      </form>
+
+      <footer class="chamber-footer">
+        <p>
+          <strong>Modo didático:</strong> Enter envia &bull; Shift+Enter quebra linha &bull;
+          O contexto é mantido via <code>previous_response_id</code>.
+        </p>
+      </footer>
+    </main>
+
+    <!-- Tocha Direita -->
+    <aside class="torch torch-right" aria-hidden="true">
+      <div class="torch-glow"></div>
+      <div class="torch-assembly">
+        <div class="torch-flame">
+          <span class="flame flame-outer"></span>
+          <span class="flame flame-inner"></span>
+          <span class="flame flame-core"></span>
+          <span class="spark spark-1"></span>
+          <span class="spark spark-2"></span>
+          <span class="spark spark-3"></span>
+        </div>
+        <div class="torch-cup"></div>
+        <div class="torch-ring"></div>
+        <div class="torch-bracket"></div>
+        <div class="torch-handle"></div>
+      </div>
+    </aside>
+
+  </div>
+</body>
+</html>
